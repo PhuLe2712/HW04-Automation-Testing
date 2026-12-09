@@ -1,0 +1,123 @@
+
+[
+  {
+    "id": "REG-D01",
+    "source": "HW02 - Domain",
+    "description": "All registration fields valid",
+    "name": "Nguyen Van An",
+    "email": "reg-d01-{{unique}}@example.com",
+    "password": "Abcd1?xy",
+    "expected": "success",
+    "observed": "reject"
+  },
+  {
+    "id": "REG-D02",
+    "source": "HW02 - Domain",
+    "description": "Empty name",
+    "name": "",
+    "email": "reg-d02-{{unique}}@example.com",
+    "password": "Abcd1 xy",
+    "expected": "reject",
+    "observed": "reject"
+  },
+  {
+    "id": "REG-D03",
+    "source": "HW02 - Domain",
+    "description": "Name contains only whitespace",
+    "name": "   ",
+    "email": "reg-d03-{{unique}}@example.com",
+    "password": "Abcd1 xy",
+    "expected": "reject",
+    "observed": "success"
+  },
+  {
+    "id": "REG-D04",
+    "source": "HW02 - Domain",
+    "description": "Invalid email format",
+    "name": "Nguyen Van An",
+    "email": "user@",
+    "password": "Abcd1 xy",
+    "expected": "reject",
+    "observed": "success"
+  },
+  {
+    "id": "REG-D05",
+    "source": "HW02 - Domain",
+    "description": "Email already exists",
+    "name": "Duplicate User",
+    "email": "test@eshop.com",
+    "password": "Abcd1 xy",
+    "expected": "reject",
+    "observed": "success"
+  },
+  {
+    "id": "REG-D06",
+    "source": "HW02 - Domain",
+    "description": "Password missing uppercase",
+    "name": "Test User",
+    "email": "reg-d06-{{unique}}@example.com",
+    "password": "abcdef1 ",
+    "expected": "reject",
+    "observed": "reject"
+  },
+  {
+    "id": "REG-D07",
+    "source": "HW02 - Domain",
+    "description": "Password missing lowercase",
+    "name": "Test User",
+    "email": "reg-d07-{{unique}}@example.com",
+    "password": "ABCDEF1 ",
+    "expected": "reject",
+    "observed": "reject"
+  },
+  {
+    "id": "REG-D08",
+    "source": "HW02 - Domain",
+    "description": "Password missing digit",
+    "name": "Test User",
+    "email": "reg-d08-{{unique}}@example.com",
+    "password": "Abcdef  ",
+    "expected": "reject",
+    "observed": "reject"
+  },
+  {
+    "id": "REG-D09",
+    "source": "HW02 - Domain",
+    "description": "Password missing allowed special character",
+    "name": "Test User",
+    "email": "reg-d09-{{unique}}@example.com",
+    "password": "Abcd12 x",
+    "expected": "reject",
+    "observed": "success"
+  },
+  {
+    "id": "REG-D10",
+    "source": "HW02 - Domain",
+    "description": "Password contains disallowed special character #",
+    "name": "Test User",
+    "email": "reg-d10-{{unique}}@example.com",
+    "password": "Abcd1#x ",
+    "expected": "reject",
+    "observed": "reject"
+  },
+  {
+    "id": "REG-D11",
+    "source": "HW02 - Domain",
+    "description": "Password contains allowed special character ?",
+    "name": "Test User",
+    "email": "reg-d11-{{unique}}@example.com",
+    "password": "Abcdef1?",
+    "expected": "success",
+    "observed": "reject"
+  },
+  {
+    "id": "REG-B04",
+    "source": "HW02 - Boundary",
+    "description": "Password length is 7 characters",
+    "name": "Test User",
+    "email": "reg-b04-{{unique}}@example.com",
+    "password": "Abcd1 x",
+    "expected": "reject",
+    "observed": "reject"
+  }
+]

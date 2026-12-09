@@ -1,0 +1,138 @@
+
+{
+  "feature": "FR-12",
+  "name": "Access Control Admin",
+  "baseURL": "http://localhost:3000",
+  "users": {
+    "admin": {
+      "email": "admin@eshop.com",
+      "password": "Admin123!",
+      "role": "admin"
+    },
+    "regular": {
+      "email": "test@eshop.com",
+      "password": "Test1234!",
+      "role": "user"
+    }
+  },
+  "testCases": [
+    {
+      "id": "ACL-D01",
+      "name": "Request without token",
+      "method": "GET",
+      "endpoint": "/api/admin/users",
+      "token": "none",
+      "expectedStatus": 401
+    },
+    {
+      "id": "ACL-D02",
+      "name": "Request with malformed token",
+      "method": "GET",
+      "endpoint": "/api/admin/users",
+      "token": "malformed",
+      "expectedStatus": 403
+    },
+    {
+      "id": "ACL-D03",
+      "name": "Request with expired user token",
+      "method": "GET",
+      "endpoint": "/api/admin/users",
+      "token": "expired-user",
+      "expectedStatus": 403
+    },
+    {
+      "id": "ACL-D04",
+      "name": "Regular user accesses admin user list",
+      "method": "GET",
+      "endpoint": "/api/admin/users",
+      "token": "regular",
+      "expectedStatus": [401, 403]
+    },
+    {
+      "id": "ACL-D05",
+      "name": "Regular user changes order status",
+      "method": "PUT",
+      "endpoint": "/api/admin/orders/{orderId}/status",
+      "token": "regular",
+      "body": {
+        "status": "confirmed"
+      },
+      "expectedStatus": [401, 403]
+    },
+    {
+      "id": "ACL-D06",
+      "name": "Regular user deletes another account",
+      "method": "DELETE",
+      "endpoint": "/api/admin/users/{targetUserId}",
+      "token": "regular",
+      "expectedStatus": [401, 403]
+    },
+    {
+      "id": "ACL-D07",
+      "name": "Regular user creates and deletes a product",
+      "methods": ["POST", "DELETE"],
+      "endpoints": [
+        "/api/products",
+        "/api/products/{productId}"
+      ],
+      "token": "regular",
+      "expectedStatus": [401, 403]
+    },
+    {
+      "id": "ACL-D08",
+      "name": "Regular user creates a category",
+      "method": "POST",
+      "endpoint": "/api/categories",
+      "token": "regular",
+      "body": {
+        "name": "ACL test category"
+      },
+      "expectedStatus": [401, 403]
+    },
+    {
+      "id": "ACL-D09",
+      "name": "Regular user creates a coupon",
+      "method": "POST",
+      "endpoint": "/api/admin/coupons",
+      "token": "regular",
+      "body": {
+        "code": "ACLTEST",
+        "type": "percentage",
+        "discount_value": 10,
+        "min_order_amount": 100000,
+        "expired_at": "2099-12-31"
+      },
+      "expectedStatus": [401, 403]
+    },
+    {
+      "id": "ACL-D10",
+      "name": "Admin accesses admin user list",
+      "method": "GET",
+      "endpoint": "/api/admin/users",
+      "token": "admin",
+      "expectedStatus": 200
+    },
+    {
+      "id": "ACL-D11",
+      "name": "Regular user updates profile without role field",
+      "method": "PUT",
+      "endpoint": "/api/users/me",
+      "token": "regular",
+      "body": {
+        "name": "Test User",
+        "shipping_address": "",
+        "phone": ""
+      },
+      "expectedStatus": 200,
+      "expectedRole": "user"
+    },
+    {
+      "id": "ACL-D12",
+      "name": "Tampered JWT with admin role",
+      "method": "GET",
+      "endpoint": "/api/admin/users",
+      "token": "tampered-user-admin",
+      "expectedStatus": 403
+    }
+  ]
+}

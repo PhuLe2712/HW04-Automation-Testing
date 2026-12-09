@@ -1,0 +1,140 @@
+{
+  "testCases": [
+    {
+      "id": "CART-D01",
+      "description": "Display empty cart",
+      "input": {},
+      "expected": "Show empty cart message and continue shopping link",
+      "observed": "Empty cart message and continue shopping link are displayed"
+    },
+    {
+      "id": "CART-D02",
+      "description": "Display one product in cart",
+      "input": {
+        "product": "iPhone 15 Pro Max",
+        "quantity": 1,
+        "unitPrice": 30000000
+      },
+      "expected": "Display correct product information, quantity, unit price, subtotal and cart total",
+      "observed": "Product, quantity, unit price, subtotal and cart total are displayed correctly"
+    },
+    {
+      "id": "CART-D03",
+      "description": "Display multiple different products",
+      "input": {
+        "products": [
+          "iPhone 15 Pro Max",
+          "Samsung Galaxy S24 Ultra"
+        ]
+      },
+      "expected": "Each different product is displayed in a separate row; line subtotals and cart total are calculated correctly",
+      "observed": "Two different products are displayed in separate rows; total is calculated correctly"
+    },
+    {
+      "id": "CART-D04",
+      "description": "Add the same product twice",
+      "input": {
+        "product": "iPhone 15 Pro Max",
+        "addCount": 2,
+        "expectedQuantity": 2
+      },
+      "expected": "Display one product row with quantity increased to 2",
+      "observed": "Adding the same iPhone twice creates two separate rows, each with quantity 1"
+    },
+    {
+      "id": "CART-D05",
+      "description": "Increase product quantity in cart",
+      "input": {
+        "product": "iPhone 15 Pro Max",
+        "startingQuantity": 1,
+        "expectedQuantity": 2,
+        "unitPrice": 30000000
+      },
+      "expected": "Quantity, line subtotal and cart total increase accordingly",
+      "observed": "No increase quantity control is available"
+    },
+    {
+      "id": "CART-D06",
+      "description": "Decrease product quantity when quantity is greater than 1",
+      "input": {
+        "product": "iPhone 15 Pro Max",
+        "startingQuantity": 2,
+        "expectedQuantity": 1,
+        "unitPrice": 30000000
+       },
+      "expected": "Số lượng, thành tiền và tổng giảm tương ứng",
+      "observed": "Không có nút giảm số lượng trong giỏ."
+    },
+    {
+      "id": "CART-D08",
+      "description": "Delete product with confirmation",
+      "input": {
+        "product": "MacBook Pro M3",
+        "quantity": 1
+      },
+      "expected": "Ask for confirmation before deleting; remove the selected product after confirmation and recalculate the total",
+      "observed": "Product is deleted immediately without confirmation"
+    },
+    {
+      "id": "CART-D10",
+      "description": "Continue shopping and preserve cart",
+      "input": {
+        "product": "iPhone 15 Pro Max",
+        "quantity": 1
+      },
+      "expected": "Navigate to homepage while preserving cart items",
+      "observed": "Cart items remain after clicking Continue Shopping"
+    },
+   {
+  "id": "CART-D11",
+  "description": "Calculate total from line subtotals with different quantities",
+  "input": {
+    "products": [
+      {
+        "name": "iPhone 15 Pro Max",
+        "quantity": 2,
+        "unitPrice": 30000000
+      },
+      {
+        "name": "Samsung Galaxy S24 Ultra",
+        "quantity": 1,
+        "unitPrice": 28000000
+      }
+    ]
+  },
+  "expected": "Cart total equals the sum of all line subtotals",
+  "observed": "Total is calculated correctly"
+},
+    {
+      "id": "CART-D12",
+      "description": "Display required cart total label",
+      "input": {
+        "product": "iPhone 15 Pro Max",
+        "quantity": 1
+      },
+      "expected": "Display the label Tổng cộng",
+      "observed": "The displayed label is Tổng tạm tính"
+    },
+    {
+      "id": "CART-B04",
+      "description": "Add product with quantity zero",
+      "input": {
+        "product": "iPhone 15 Pro Max",
+        "quantity": 0
+      },
+      "expected": "Từ chối số lượng 0; không thêm sản phẩm vào giỏ.",
+      "observed": "Sản phẩm được thêm với quantity 0 và tổng tiền 0 ₫."
+    },
+    {
+      "id": "CART-B06",
+      "description": "Add product with quantity two",
+      "input": {
+        "product": "Tai nghe AirPods Pro 2",
+        "quantity": 2,
+        "unitPrice": 6000000
+      },
+      "expected": "Chấp nhận; thành tiền đúng và sản phẩm số lượng hiển thị là 2",
+      "observed": "Số lượng 2 được thêm; thông tin sản phẩm đúng, thành tiền và tổng tạm tính đúng."
+    }
+  ]
+}
