@@ -25,7 +25,7 @@ Hệ thống được kiểm thử (SUT) là EShop – ứng dụng thương m�
 | B | FR-07 – Giỏ hàng | Hiển thị giỏ hàng, thêm trùng sản phẩm, điều chỉnh số lượng, xóa sản phẩm, tính tổng và kiểm tra biên số lượng | tests/FR07/shopping-cart.spec.js |
 | C | FR-12 – Kiểm soát truy cập | Kiểm tra phân quyền đối với yêu cầu từ người dùng chưa xác thực, user thường và admin | tests/FR12/access-control.spec.js |
 Mỗi feature có 12 test case. Các mã được sử dụng gồm REG-D01 đến REG-D12 cho FR01; 12 trường hợp CART đã chọn cho FR07; và ACL-D01 đến ACL-D12 cho FR12.
-# 3. Quy trình tự động hóa có AI hỗ trợ
+# 2. Quy trình tự động hóa có AI hỗ trợ
 - Đề bài định hướng quy trình làm việc với AI theo từng bước thay vì chỉ sử dụng một prompt tổng quát. Công việc được triển khai lần lượt theo từng feature: xác định phạm vi và expected behavior, xây dựng script, kiểm tra kết quả thực thi, sau đó rà soát và điều chỉnh khi script chưa phản ánh đúng mục tiêu kiểm thử hoặc chưa ổn định.
 
 FR01: kết quả thực thi ghi nhận expected behavior, quan sát thủ công, kết quả automation, trình duyệt và URL sau thao tác đối với các trường hợp đăng ký quan trọng.
@@ -33,7 +33,7 @@ FR01: kết quả thực thi ghi nhận expected behavior, quan sát thủ công
 FR07: test CART-D11 được điều chỉnh để chờ đến khi số dòng sản phẩm trong giỏ đạt số lượng mong đợi rồi mới tính tổng; kết quả tổng hợp cuối cùng ghi nhận test này PASS.
 
 FR12: các test phân quyền kiểm tra yêu cầu từ user không đủ quyền phải bị từ chối, với HTTP status mong đợi là 401 hoặc 403.
-# 4. Dữ liệu kiểm thử và chiến lược Assertion
+# 3. Dữ liệu kiểm thử và chiến lược Assertion
 - Đề bài yêu cầu dữ liệu kiểm thử phải được lưu riêng trong file .csv hoặc .json, không đặt trực tiếp trong mảng/đối tượng của script; đồng thời phải sử dụng ít nhất ba dạng assertion khác nhau. Do chưa đối chiếu được mã nguồn cuối cùng, hiện chưa thể xác nhận chính xác tên file dữ liệu và cách triển khai assertion trong từng script.
 
 Assertion về URL/trạng thái: các test đăng ký phân biệt thành công và thất bại thông qua URL sau thao tác (/login hoặc vẫn ở /register).
@@ -43,8 +43,8 @@ Assertion về số lượng phần tử: CART-D04 kỳ vọng chỉ có một d
 Assertion về khả năng hiển thị: CART-D05 kỳ vọng nút '+' điều chỉnh số lượng hiển thị.
 
 Assertion về HTTP status: FR12 kỳ vọng yêu cầu không được cấp quyền trả về HTTP 401 hoặc 403.
-# 5. Human Review và điều chỉnh script
-## **5.1 Phân tích thiếu sót của AI và quá trình Human Review**
+# 4. Human Review và điều chỉnh script
+## **4.1** **Phân** **tích** **thiếu** **sót** **của** **AI** **và** **quá** **trình** **Human Review**
 Trong quá trình làm bài, em nhận thấy AI hỗ trợ tạo test script khá nhanh, nhưng kết quả vẫn cần được kiểm tra lại. Một số điểm AI chưa xử lý tốt được ghi nhận như sau:
 
 1. Chưa xử lý tốt việc chờ giao diện cập nhật (FR07): Ở test CART-D11, nếu tính tổng khi giỏ hàng chưa cập nhật đủ sản phẩm thì kết quả có thể sai. Em đã chỉnh script để chờ đủ số dòng sản phẩm rồi mới tính tổng. Sau khi sửa, test CART-D11 PASS.
@@ -54,7 +54,7 @@ Trong quá trình làm bài, em nhận thấy AI hỗ trợ tạo test script kh
 3. Hướng dẫn kiểm tra HTML Report chưa chính xác: Có lần kiểm tra chuỗi trực tiếp trong file HTML không tìm thấy mã sinh viên và thời gian chạy. Tuy nhiên, khi mở report bằng trình duyệt, em xác nhận các thông tin này vẫn hiển thị. Vì vậy, em dùng giao diện report để kiểm tra thay vì chỉ tìm chuỗi trong file.
 
 - Nhìn chung, AI giúp tiết kiệm thời gian viết script nhưng đôi khi chưa hiểu đầy đủ cách ứng dụng cập nhật giao diện và chưa thể tự xác minh kết quả trên máy của em. Vì vậy, em đã chạy thử, kiểm tra log/report và chỉnh sửa khi cần thay vì sử dụng nguyên kết quả AI tạo ra.
-## **5.2 FR01 – Đăng ký tài khoản**
+## **4.2 FR01 –** **Đăng** **ký** **tài** **khoản**
 - Các test đăng ký đối chiếu expected behavior với kết quả quan sát thủ công và automation. Log Chromium cho thấy REG-D01 (dữ liệu đăng ký hợp lệ) bị từ chối và vẫn ở trang /register. REG-D03 (tên chỉ chứa khoảng trắng), REG-D04 (email sai định dạng) và REG-D05 (email đã tồn tại) lại được chấp nhận và chuyển đến /login. Kết quả tổng hợp cho Firefox và WebKit cũng có cùng phân bố sáu test FAIL và sáu test PASS.
 
 | **Test ID** | **Kịch bản** | **Kết quả mong đợi** | **Kết quả quan sát / automation** | **Kết** **quả** |
@@ -76,7 +76,7 @@ Trong quá trình làm bài, em nhận thấy AI hỗ trợ tạo test script kh
 | REG-D09 | Từ chối mật khẩu thiếu ký tự đặc biệt theo quy tắc | Được chấp nhận | FAIL |
 | REG-D11 | Chấp nhận mật khẩu có ký tự '?' được cho phép | Bị từ chối; vẫn ở /register | FAIL |
 - Các test REG-D02, REG-D06, REG-D07, REG-D08, REG-D10 và REG-B04 PASS trên cả ba trình duyệt. 
-## **5.3 FR07 – Giỏ hàng**
+## **4.3 FR07 –** **Giỏ** **hàng**
 - Kết quả tổng hợp cuối cùng của FR07 ghi nhận sáu test PASS và sáu test FAIL trên mỗi trình duyệt. Các lỗi tập trung vào việc gộp sản phẩm trùng, thiếu nút điều chỉnh số lượng, thiếu hộp thoại xác nhận xóa, thiếu nhãn tổng tiền và vẫn chấp nhận thao tác thêm sản phẩm với số lượng bằng 0.
 
 | **Test ID** | **Kịch bản** | **Kết quả mong đợi** | **Kết quả quan sát / automation** | **Kết quả** |
@@ -99,7 +99,7 @@ Trong quá trình làm bài, em nhận thấy AI hỗ trợ tạo test script kh
 | CART-B04 | Từ chối thêm sản phẩm với số lượng 0 | Sản phẩm vẫn được thêm vào giỏ | FAIL |
 - Các test CART-D01, CART-D02, CART-D03, CART-D10, CART-D11 và CART-B06 PASS trên cả ba trình duyệt. CART-D11 được điều chỉnh bằng cách chờ số dòng sản phẩm đạt số lượng mong đợi trước khi cộng các line subtotal.
 
-## **5.4 FR12 – Kiểm soát truy cập**
+## **4.4 FR12 –** **Kiểm** **soát** **truy** **cập**
 - Các test ACL-D01, ACL-D02, ACL-D03, ACL-D10, ACL-D11 và ACL-D12 PASS trên cả ba trình duyệt. Các test ACL-D04 đến ACL-D09 FAIL do yêu cầu từ user thường đối với các thao tác quản trị được trả về HTTP 200 trong khi test kỳ vọng HTTP 401 hoặc 403.
 
 | **Test ID** | **Kịch bản** | **HTTP mong đợi** | **Kết quả quan sát / automation** | **Kết quả** |
@@ -120,7 +120,7 @@ Trong quá trình làm bài, em nhận thấy AI hỗ trợ tạo test script kh
 | ACL-D07 | User thường tạo/xóa sản phẩm | Yêu cầu không bị từ chối như mong đợi | FAIL |
 | ACL-D08 | User thường tạo danh mục | HTTP 200; kỳ vọng bị từ chối | FAIL |
 | ACL-D09 | User thường tạo coupon | HTTP 200; kỳ vọng bị từ chối | FAIL |
-# 6. Kết quả thực thi đa trình duyệt
+# 5. Kết quả thực thi đa trình duyệt
 - Mỗi feature được chạy trên Chromium, Firefox và WebKit. Bảng dưới đây sử dụng kết quả tổng hợp đã được rà soát trước đó.
 
 | **Feature** | **Test/browser** | **Chromium** | **Firefox** | **WebKit** | **Tổng lượt chạy** |
