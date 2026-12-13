@@ -1,0 +1,9 @@
+**AI Critique**
+
+Trong bài tập này, ChatGPT hỗ trợ phân tích yêu cầu, xây dựng và review các Playwright test cho ba chức năng FR-01 Account Registration, FR-07 Shopping Cart và FR-12 Access Control. AI giúp em tiết kiệm thời gian khi chuyển test cases thành cấu trúc automation, đề xuất assertion và giải thích cách tổ chức test data cũng như chạy trên nhiều browser. Tuy nhiên, kết quả do AI tạo ra không phải lúc nào cũng chính xác với hành vi thực tế của SUT.
+
+Một hạn chế được nhận thấy ở FR-07 là test CART-D11 có thể đọc subtotal khi giao diện chưa render đủ các dòng sản phẩm. Nếu chỉ dựa vào giả định giao diện đã cập nhật, test có thể cho kết quả không ổn định. Trong quá trình review, em đã bổ sung assertion toHaveCount(expectedRowCount) để Playwright chờ đủ số dòng trước khi tính tổng tiền. Sau khi điều chỉnh, test CART-D11 chạy PASS. AI cũng cần được kiểm tra kỹ khi phân biệt lỗi ứng dụng với lỗi của test. Một assertion thất bại chỉ cho biết kết quả thực tế khác expected result; cần xem lại thao tác, response, giao diện và test oracle trước khi kết luận đó là defect của SUT. Ngoài ra, ở FR-01 và FR-12, kết quả kiểm thử cho thấy nhiều hành vi không khớp với expected behavior trên cả ba browser. Vì thế, em vẫn phải là người chạy kiểm thử xem lại toàn bộ kết quả test từ Playwright, sau đó chỉnh sửa và đưa ra kết quả cuối cùng.
+
+Qua bài tập HW04, em rút ra rằng AI chỉ nên được sử dụng như một trợ lý hỗ trợ, không phải công cụ thay thế việc kiểm thử và đánh giá của người học. Em cần phải cung cấp prompt rõ ràng cho công cụ, kiểm tra mã mà AI tạo, chạy thử lại test trên SUT, đọc log và HTML report, sau đó tự quyết định sửa đổi những chỗ sai sót chưa đúng mà AI đưa ra. Cuối cùng, mọi kết luận về defect phải dựa trên bằng chứng thực thi, không được chấp nhận output của AI một cách máy móc.
+
+
