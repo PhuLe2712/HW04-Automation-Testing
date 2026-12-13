@@ -75,7 +75,7 @@ Trong quá trình làm bài, em nhận thấy AI hỗ trợ tạo test script kh
 | REG-D05 | Từ chối email đã tồn tại | Được chấp nhận; chuyển đến /login | FAIL |
 | REG-D09 | Từ chối mật khẩu thiếu ký tự đặc biệt theo quy tắc | Được chấp nhận | FAIL |
 | REG-D11 | Chấp nhận mật khẩu có ký tự '?' được cho phép | Bị từ chối; vẫn ở /register | FAIL |
-- Các test REG-D02, REG-D06, REG-D07, REG-D08, REG-D10 và REG-D12 PASS trên cả ba trình duyệt. 
+- Các test REG-D02, REG-D06, REG-D07, REG-D08, REG-D10 và REG-B04 PASS trên cả ba trình duyệt. 
 ## **5.3 FR07 – Giỏ hàng**
 - Kết quả tổng hợp cuối cùng của FR07 ghi nhận sáu test PASS và sáu test FAIL trên mỗi trình duyệt. Các lỗi tập trung vào việc gộp sản phẩm trùng, thiếu nút điều chỉnh số lượng, thiếu hộp thoại xác nhận xóa, thiếu nhãn tổng tiền và vẫn chấp nhận thao tác thêm sản phẩm với số lượng bằng 0.
 
