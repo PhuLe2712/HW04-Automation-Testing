@@ -8,8 +8,6 @@
 | B | Shopping Cart | FR-07 | `tests/FR07/shopping-cart.spec.js` |
 | C | Access Control | FR-12 | `tests/FR12/access-control.spec.js` |
 
-Mỗi feature có 12 test cases. Test data được lưu tách khỏi mã kiểm thử trong các file dữ liệu riêng.
-
 ## 2. Tổng hợp kết quả
 
 Mỗi feature được chạy trên Chromium, Firefox và WebKit. Có 9 lượt chạy theo tổ hợp feature–browser.
@@ -43,8 +41,6 @@ Mỗi feature được chạy trên Chromium, Firefox và WebKit. Có 9 lượt 
 Video demo (YouTube – Unlisted): https://youtu.be/qxfSY1iyUCg
 
 ## 5. Self-assessment
-
-Điền điểm tự đánh giá sau khi đối chiếu rubric và bằng chứng đã hoàn thiện.
 
 | Tiêu chí | Điểm tối đa | Điểm tự đánh giá |
 |---|---:|---:|
